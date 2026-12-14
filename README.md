@@ -2,7 +2,7 @@
 
 1. [TLB: код, результаты эксперимента и график](01-tlb/README.md).
 2. [FileMapper: сортировка через mmap и утилиты работы с данными](02-filemapper/README.md).
-3. [Mutex: блокирующий мьютекс](03-mutex/mutex.hpp).
+3. [Mutex: блокирующий мьютекс и эксперимент WaitQueue](03-mutex/README.md).
 
 ## Сборка
 
@@ -14,3 +14,5 @@ cmake --build build -j
 ```
 
 Mutex реализован в заголовке: класс `stdlike::Mutex`, методы `Lock()` и `Unlock()`.
+
+Эксперимент с WaitQueue: `./build/mutex_experiment`.

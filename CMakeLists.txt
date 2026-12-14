@@ -9,3 +9,7 @@ add_executable(data_tool 02-filemapper/data_tool.cpp)
 add_library(mutex INTERFACE)
 target_include_directories(mutex INTERFACE 03-mutex)
 target_compile_features(mutex INTERFACE cxx_std_20)
+
+find_package(Threads REQUIRED)
+add_executable(mutex_experiment 03-mutex/main.cpp)
+target_link_libraries(mutex_experiment PRIVATE mutex Threads::Threads)
