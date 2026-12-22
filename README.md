@@ -1,21 +1,18 @@
-# НИС: промышленная разработка
+# НИС: три задания
 
-Каждое домашнее задание находится в отдельной ветке и оформлено отдельным pull request в `main`.
-
-| Задание | Ветка |
-|---|---|
-| tlb | [tlb](https://github.com/jefrryss/system-engineering-homework/tree/tlb) |
-| filemapper | [filemapper](https://github.com/jefrryss/system-engineering-homework/tree/filemapper) |
-| mutex | [mutex](https://github.com/jefrryss/system-engineering-homework/tree/mutex) |
+1. [TLB: код, результаты эксперимента и график](01-tlb/README.md).
+2. [FileMapper: сортировка через mmap и утилиты работы с данными](02-filemapper/README.md).
+3. [Mutex: блокирующий мьютекс и эксперимент WaitQueue](03-mutex/README.md).
 
 ## Сборка
 
-Требуется Linux/macOS, CMake >= 3.16 и компилятор C++20.
-Переключитесь на ветку нужного задания и выполните:
+Требуется Linux/macOS, CMake >= 3.16 и компилятор C++20 с atomic::wait.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ```
 
-Собираются только задания, присутствующие в выбранной ветке. Команды запуска и результаты приведены в README соответствующего задания.
+Mutex реализован в заголовке: класс `stdlike::Mutex`, методы `Lock()` и `Unlock()`.
+
+Эксперимент с WaitQueue: `./build/mutex_experiment`.
